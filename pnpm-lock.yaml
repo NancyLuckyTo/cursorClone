@@ -161,6 +161,9 @@ importers:
       react-hook-form:
         specifier: ^7.69.0
         version: 7.92.0(@types/react@19.3.3)(react@19.2.3)
+      react-icons:
+        specifier: ^5.5.0
+        version: 5.7.0(react@19.2.3)
       react-resizable-panels:
         specifier: ^4.0.15
         version: 4.27.0(@types/react@19.3.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -173,6 +176,9 @@ importers:
       tailwind-merge:
         specifier: ^3.4.0
         version: 3.7.1
+      unique-names-generator:
+        specifier: ^4.7.1
+        version: 4.7.1
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -4508,6 +4514,11 @@ packages:
       '@types/react':
         optional: true
 
+  react-icons@5.7.0:
+    resolution: {integrity: sha512-LBLy340Rzqy6+/yVhZKT3B/QpP1BZaesGqasf09HPOBzRarcDIFH0WwXlXQfE7q7ipxK4MSiC5DIBWURCny6fw==}
+    peerDependencies:
+      react: '*'
+
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
@@ -4950,6 +4961,10 @@ packages:
   undici@6.29.1:
     resolution: {integrity: sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==}
     engines: {node: '>=18.17'}
+
+  unique-names-generator@4.7.1:
+    resolution: {integrity: sha512-lMx9dX+KRmG8sq6gulYYpKWZc9RlGsgBR6aoO8Qsm3qvkSJ+3rAymr+TnV8EDMrIrwuFJ4kruzMWM/OpYzPoow==}
+    engines: {node: '>=8'}
 
   unrs-resolver@1.13.0:
     resolution: {integrity: sha512-mcPQo9Vm6kXd84d/WqMiYBi2CcA57QHBX/ev5PoUEb8b2oQzUvJ6xYsfseQblnCncgnVmCZGWiFwK7KkS5JZJA==}
@@ -9555,6 +9570,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
+  react-icons@5.7.0(react@19.2.3):
+    dependencies:
+      react: 19.2.3
+
   react-is@16.13.1: {}
 
   react-is@18.3.1: {}
@@ -10109,6 +10128,8 @@ snapshots:
   undici-types@6.21.0: {}
 
   undici@6.29.1: {}
+
+  unique-names-generator@4.7.1: {}
 
   unrs-resolver@1.13.0:
     dependencies:
