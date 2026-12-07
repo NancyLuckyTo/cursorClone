@@ -111,6 +111,9 @@
     "zod": "^4.2.1",
     "zustand": "^5.0.9"
   },
+  "overrides": {
+    "ajv-formats": "2.1.1"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
