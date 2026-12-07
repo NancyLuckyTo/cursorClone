@@ -1,14 +1,62 @@
-name: Deploy to Vercel
+name: CI / CD
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  deploy:
+  # ──────────────────────────────────────────────────────────────
+  # CI: 质量门禁 (lint + typecheck + test + build)
+  # PR 和 push main 都会触发，任何步骤失败则阻塞后续部署
+  # ──────────────────────────────────────────────────────────────
+  ci:
+    name: Quality Gate
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit tests (Vitest)
+        run: npm run test
+
+      - name: Build (Next.js)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
+          CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
+
+  # ──────────────────────────────────────────────────────────────
+  # CD: 部署到 Vercel
+  # 仅 push main 触发，且必须 ci job 全部通过
+  # ──────────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy to Vercel
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Trigger Vercel Deploy Hook
-        run: curl -X POST ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl --fail --show-error -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
