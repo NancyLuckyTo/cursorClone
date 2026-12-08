@@ -27,8 +27,8 @@ jobs:
           node-version: "23"
           cache: "npm"
 
-      - name: Use pinned npm version (packageManager field)
-        run: corepack enable && corepack prepare
+      - name: Use pinned npm version (matches packageManager field)
+        run: npm install -g npm@11.6.2
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund

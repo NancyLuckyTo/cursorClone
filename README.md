@@ -1,4 +1,4 @@
-# Polaris
+# Curlone
 
 一个浏览器内的 AI 代码编辑器——类 Cursor 体验，开箱即用的全栈开发环境。
 
@@ -87,6 +87,11 @@ npm run dev
 ```
 pull_request ──────► ci (lint → typecheck → vitest → build)
                            │
+                  ┌────────┴─────────┐
+                  │ CodeRabbit AI    │  ← PR 自动 AI 代码审查 (中文)
+                  │ 并行审查         │     .coderabbit.yaml 已配置 language: zh-CN
+                  └────────┬─────────┘
+                           │
 push main ──────► ci ──────┤
                            ▼
                       ci 通过后
@@ -102,6 +107,7 @@ push main ──────► deploy ──► curl Vercel Deploy Hook ──�
 | | | Type Check (`tsc --noEmit`) | 提前捕获类型错误，避免运行时崩 |
 | | | Unit Test (`vitest run`) | 核心业务逻辑单测 |
 | | | Build (`next build`) | 验证生产构建可通过 |
+| CodeRabbit | PR（并行） | AI 代码审查 | 自动 Review Diff、Bug 检测、代码建议、中文输出（`.coderabbit.yaml`） |
 | CD | 仅 push main（CI 绿灯后） | Vercel Deploy Hook | 零配置触发 Vercel 生产部署 |
 
 **GitHub Secrets**（需在仓库 Settings → Secrets and variables → Actions 中配置）：
@@ -126,4 +132,5 @@ push main ──────► deploy ──► curl Vercel Deploy Hook ──�
 - **浏览器即开发环境**：WebContainer 在沙箱内运行 `npm install && npm run dev`，无需用户本地安装 Node
 - **可观测性优先**：Sentry Tunnel Route 绕过广告拦截 + Source Map 精确定位 + Inngest Sentry Middleware 串联 Agent 链路
 - **CI/CD 门禁前置**：PR 阶段即跑 lint + typecheck + test + build，不让有问题的代码合入 main；CD 依赖 CI 通过，坏代码永远到不了生产
+- **CodeRabbit 辅助审查**：GitHub App 机器人在每个 PR 上自动跑 AI Review（`.coderabbit.yaml` 配置中文输出），与人审并行——捕捉 CI 静态分析漏掉的逻辑缺陷、并发问题、性能隐患，PR 阶段形成 CI 绿灯 + AI 审查 + 人工 review 三重关卡
 - **Deploy Hook 而非 Vercel CLI**：少配 3 个 env（VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID），对 Next.js + Vercel 项目 Deploy Hook 完全够用
