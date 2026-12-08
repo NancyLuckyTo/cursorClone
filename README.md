@@ -1,4 +1,4 @@
-# Polaris
+# Curlone
 
 一个浏览器内的 AI 代码编辑器——类 Cursor 体验，开箱即用的全栈开发环境。
 
